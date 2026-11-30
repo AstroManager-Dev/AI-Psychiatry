@@ -26,11 +26,15 @@ class PluginPackageTests(unittest.TestCase):
         self.assertEqual(codex["skills"], "./skills/")
         self.assertTrue((REPO / "skills/all-the-medicine/references/skills/install-framework/install-framework.md").exists())
 
-    def test_codex_does_not_load_claude_only_lifecycle_hooks(self):
+    def test_codex_uses_its_own_session_start_hook(self):
         codex = load_json(REPO / ".codex-plugin/plugin.json")
-        self.assertEqual(codex["hooks"], [])
+        self.assertEqual(codex["hooks"], "./hooks/codex.json")
+        codex_hooks = load_json(REPO / codex["hooks"])["hooks"]
+        self.assertEqual(list(codex_hooks), ["SessionStart"])
+        self.assertEqual(codex_hooks["SessionStart"][0]["hooks"][0]["command"],
+                         'sh "$PLUGIN_ROOT/hooks/session-start.sh"')
 
-        # Codex uses its AGENTS.md adapter. Keep Claude's shared hook file intact.
+        # Claude continues to discover its own hooks at the default path.
         claude_hooks = load_json(REPO / "hooks/hooks.json")["hooks"]
         self.assertEqual(sorted(claude_hooks), ["SessionStart", "UserPromptSubmit"])
         self.assertNotIn("hooks", load_json(REPO / ".claude-plugin/plugin.json"))

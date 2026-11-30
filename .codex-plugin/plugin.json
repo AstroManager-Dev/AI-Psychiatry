@@ -49,5 +49,5 @@
       "Use $all-the-medicine for autonomous execution with concise, evidence-based completion."
     ]
   },
-  "hooks": []
+  "hooks": "./hooks/codex.json"
 }

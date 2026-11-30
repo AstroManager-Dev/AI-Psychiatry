@@ -35,7 +35,9 @@ class PublicationTests(unittest.TestCase):
             import json
 
             codex_manifest = json.loads(bundle.read(".codex-plugin/plugin.json"))
-            self.assertEqual(codex_manifest["hooks"], [])
+            self.assertEqual(codex_manifest["hooks"], "./hooks/codex.json")
+            codex_hooks = json.loads(bundle.read("hooks/codex.json"))["hooks"]
+            self.assertEqual(list(codex_hooks), ["SessionStart"])
             claude_hooks = json.loads(bundle.read("hooks/hooks.json"))["hooks"]
             self.assertEqual(sorted(claude_hooks), ["SessionStart", "UserPromptSubmit"])
         self.assertIn(".claude-plugin/plugin.json", names)
