@@ -1,32 +1,24 @@
 {
-  "name": "ihabkhaled-ai",
+  "name": "ai-psychiatry-codex-071-test",
   "owner": {
-    "name": "Ihab Khaled"
+    "name": "AstroManager-Dev"
   },
-  "description": "AI coding-agent workflow plugins by Ihab Khaled.",
+  "description": "Pinned private Codex marketplace for testing AI-Psychiatry 0.7.1.",
   "plugins": [
     {
       "name": "ai-psychiatry",
       "source": {
         "source": "url",
-        "url": "https://github.com/ihabkhaled/AI-Psychiatry.git",
-        "ref": "main"
+        "url": "https://github.com/AstroManager-Dev/AI-Psychiatry.git",
+        "ref": "codex-marketplace-v0.7.1"
       },
-      "description": "Semantic anti-bypass and sufficient-reasoning controls for coding agents.",
+      "description": "AI-Psychiatry Codex plugin 0.7.1 test, with Claude session hooks disabled for Codex.",
       "version": "0.7.1",
       "category": "Productivity",
       "tags": [
         "ai-agents",
-        "coding",
-        "productivity",
-        "context",
-        "focus",
-        "semantic-compliance",
-        "underthinking",
-        "anti-gaming",
-        "relentless-execution",
-        "autonomous-execution",
-        "all-the-medicine"
+        "codex",
+        "test"
       ]
     }
   ]
