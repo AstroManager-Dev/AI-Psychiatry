@@ -1,0 +1,18 @@
+{
+  "name": "ai-psychiatry-codex-071-test",
+  "interface": {
+    "displayName": "AI-Psychiatry Codex 0.7.1 Test"
+  },
+  "plugins": [
+    {
+      "name": "ai-psychiatry",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/AstroManager-Dev/AI-Psychiatry.git",
+        "ref": "fix/codex-exclude-claude-hooks"
+      },
+      "description": "AI-Psychiatry Codex plugin 0.7.1 test with Codex-compatible hooks disabled.",
+      "version": "0.7.1"
+    }
+  ]
+}
